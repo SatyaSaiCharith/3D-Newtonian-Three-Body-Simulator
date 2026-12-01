@@ -61,34 +61,31 @@ The simulator is built entirely using the Python standard library, without NumPy
 The gravitational force between two point masses is described by Newton's law of universal gravitation:
 
 ```math
-\mathbf{F}_{ij} = G \frac{m_i m_j}{\|\mathbf{r}_j - \mathbf{r}_i\|^3} (\mathbf{r}_j - \mathbf{r}_i)
+\mathbf{F}_{ij} \;=\; G \, \frac{m_i \, m_j}{|\mathbf{r}_j - \mathbf{r}_i|^3} \, (\mathbf{r}_j - \mathbf{r}_i)
 ```
 
 where:
 
 - $G$ is the universal gravitational constant.
-- $m_i, m_j$ are the masses of the interacting bodies.
-- $\mathbf{r}_i, \mathbf{r}_j$ are their position vectors.
+- $m_i, \, m_j$ are the masses of the interacting bodies.
+- $\mathbf{r}_i, \, \mathbf{r}_j$ are their position vectors.
 
 The simulator uses:
 
 ```math
-G = 6.6743 \times 10^{-11}\ \mathrm{m^3\,kg^{-1}\,s^{-2}}
+G \;=\; 6.6743 \times 10^{-11} \;\; \mathrm{m^3 \, kg^{-1} \, s^{-2}}
 ```
 
 Each body experiences the gravitational influence of the other two bodies. For body 1, Newton's second law gives:
 
 ```math
-m_1 \mathbf{a}_1 = \mathbf{F}_{12} + \mathbf{F}_{13}
+m_1 \, \mathbf{a}_1 \;=\; \mathbf{F}_{12} + \mathbf{F}_{13}
 ```
 
 Consequently,
 
 ```math
-\begin{aligned}
-\mathbf{a}_1 ={}& G m_2 \frac{\mathbf{r}_2 - \mathbf{r}_1}{\|\mathbf{r}_2 - \mathbf{r}_1\|^3} \\
-&+ G m_3 \frac{\mathbf{r}_3 - \mathbf{r}_1}{\|\mathbf{r}_3 - \mathbf{r}_1\|^3}
-\end{aligned}
+\mathbf{a}_1 \;=\; G \, m_2 \, \frac{\mathbf{r}_2 - \mathbf{r}_1}{|\mathbf{r}_2 - \mathbf{r}_1|^3} \;+\; G \, m_3 \, \frac{\mathbf{r}_3 - \mathbf{r}_1}{|\mathbf{r}_3 - \mathbf{r}_1|^3}
 ```
 
 Equivalent expressions are evaluated for bodies 2 and 3.
@@ -98,7 +95,7 @@ Equivalent expressions are evaluated for bodies 2 and 3.
 The system is governed by:
 
 ```math
-\frac{d^2\mathbf{r}_i}{dt^2} = \sum_{j \ne i} G m_j \frac{\mathbf{r}_j - \mathbf{r}_i}{\|\mathbf{r}_j - \mathbf{r}_i\|^3}
+\frac{d^2\mathbf{r}_i}{dt^2} \;=\; \sum_{j \ne i} \; G \, m_j \, \frac{\mathbf{r}_j - \mathbf{r}_i}{|\mathbf{r}_j - \mathbf{r}_i|^3}
 ```
 
 for $i = 1, 2, 3$.
@@ -120,8 +117,8 @@ Each position and velocity is represented in three-dimensional Cartesian coordin
 | Acceleration | $\mathrm{m/s^2}$ |
 | Time | $\mathrm{s}$ |
 | Energy | $\mathrm{J}$ |
-| Linear momentum | $\mathrm{kg\cdot m/s}$ |
-| Angular momentum | $\mathrm{kg\cdot m^2/s}$ |
+| Linear momentum | $\mathrm{kg \cdot m/s}$ |
+| Angular momentum | $\mathrm{kg \cdot m^2/s}$ |
 
 ### 2.3 Physical Assumptions
 
@@ -147,7 +144,7 @@ This simulator employs the **Velocity Verlet integration algorithm**, a second-o
 Starting from the position $\mathbf{r}_n$, velocity $\mathbf{v}_n$, and acceleration $\mathbf{a}_n$ at time $t_n$, the position is advanced by:
 
 ```math
-\mathbf{r}_{n+1} = \mathbf{r}_n + \mathbf{v}_n \Delta t + \frac{1}{2}\mathbf{a}_n (\Delta t)^2
+\mathbf{r}_{n+1} \;=\; \mathbf{r}_n + \mathbf{v}_n \, \Delta t + \frac{1}{2} \, \mathbf{a}_n \, (\Delta t)^2
 ```
 
 ### 3.2 Recalculation of Acceleration
@@ -155,7 +152,7 @@ Starting from the position $\mathbf{r}_n$, velocity $\mathbf{v}_n$, and accelera
 Once the new positions have been calculated, the gravitational accelerations are recalculated using the updated configuration:
 
 ```math
-\mathbf{a}_{n+1} = \mathbf{a}(\mathbf{r}_{n+1})
+\mathbf{a}_{n+1} \;=\; \mathbf{a}(\mathbf{r}_{n+1})
 ```
 
 This is particularly important in a three-body system because the gravitational acceleration of each body changes as all three bodies move.
@@ -165,7 +162,7 @@ This is particularly important in a three-body system because the gravitational 
 The velocity is then updated using the average of the initial and final accelerations:
 
 ```math
-\mathbf{v}_{n+1} = \mathbf{v}_n + \frac{1}{2}(\mathbf{a}_n + \mathbf{a}_{n+1})\Delta t
+\mathbf{v}_{n+1} \;=\; \mathbf{v}_n + \frac{1}{2} \, (\mathbf{a}_n + \mathbf{a}_{n+1}) \, \Delta t
 ```
 
 This completes one Velocity Verlet timestep.
@@ -206,7 +203,7 @@ The difference between the two integration paths is calculated using mass-weight
 The resulting estimate is:
 
 ```math
-e_{\mathrm{raw}} = \max(e_r, e_v)
+e_{\mathrm{raw}} \;=\; \max(e_r, \; e_v)
 ```
 
 where:
@@ -221,7 +218,7 @@ The larger of the two is used to classify the proposed timestep.
 The implementation uses:
 
 ```math
-e_1 = 10^{-7}, \qquad e_2 = 10^{-6}
+e_1 = 10^{-7}, \qquad\quad e_2 = 10^{-6}
 ```
 
 The timestep is classified as follows:
@@ -247,19 +244,19 @@ An isolated Newtonian gravitational system obeys several conservation laws. Thes
 The total mechanical energy is:
 
 ```math
-E = K + U
+E \;=\; K + U
 ```
 
 where the total kinetic energy is:
 
 ```math
-K = \sum_{i=1}^{3} \frac{1}{2} m_i \|\mathbf{v}_i\|^2
+K \;=\; \sum_{i=1}^{3} \, \frac{1}{2} \, m_i \, |\mathbf{v}_i|^2
 ```
 
 and the total gravitational potential energy is:
 
 ```math
-U = -G\left(\frac{m_1 m_2}{r_{12}} + \frac{m_1 m_3}{r_{13}} + \frac{m_2 m_3}{r_{23}}\right)
+U \;=\; -G \left( \frac{m_1 m_2}{r_{12}} + \frac{m_1 m_3}{r_{13}} + \frac{m_2 m_3}{r_{23}} \right)
 ```
 
 For an isolated system, total mechanical energy should remain constant. Numerical integration introduces deviations from exact conservation, which are monitored by the simulator.
@@ -269,7 +266,7 @@ For an isolated system, total mechanical energy should remain constant. Numerica
 The total linear momentum is:
 
 ```math
-\mathbf{P} = \sum_{i=1}^{3} m_i \mathbf{v}_i
+\mathbf{P} \;=\; \sum_{i=1}^{3} \, m_i \, \mathbf{v}_i
 ```
 
 Internal gravitational forces occur in equal and opposite pairs, so the total linear momentum of an isolated system should be conserved.
@@ -279,7 +276,7 @@ Internal gravitational forces occur in equal and opposite pairs, so the total li
 The total angular momentum is evaluated relative to the system's centre of mass:
 
 ```math
-\mathbf{L} = \sum_{i=1}^{3} (\mathbf{r}_i - \mathbf{r}_{\mathrm{COM}}) \times m_i(\mathbf{v}_i - \mathbf{v}_{\mathrm{COM}})
+\mathbf{L} \;=\; \sum_{i=1}^{3} \, (\mathbf{r}_i - \mathbf{r}_{\mathrm{COM}}) \times m_i \, (\mathbf{v}_i - \mathbf{v}_{\mathrm{COM}})
 ```
 
 In an isolated system with central gravitational forces, total angular momentum is conserved.
@@ -289,13 +286,13 @@ In an isolated system with central gravitational forces, total angular momentum 
 The centre-of-mass position and velocity are:
 
 ```math
-\mathbf{r}_{\mathrm{COM}} = \frac{\sum_i m_i \mathbf{r}_i}{\sum_i m_i}, \qquad \mathbf{v}_{\mathrm{COM}} = \frac{\sum_i m_i \mathbf{v}_i}{\sum_i m_i}
+\mathbf{r}_{\mathrm{COM}} \;=\; \frac{\sum_i m_i \, \mathbf{r}_i}{\sum_i m_i}, \qquad\quad \mathbf{v}_{\mathrm{COM}} \;=\; \frac{\sum_i m_i \, \mathbf{v}_i}{\sum_i m_i}
 ```
 
 With no external forces, the centre of mass should move with uniform velocity:
 
 ```math
-\mathbf{r}_{\mathrm{COM}}(t) = \mathbf{r}_{\mathrm{COM}}(0) + \mathbf{v}_{\mathrm{COM}}(0)t
+\mathbf{r}_{\mathrm{COM}}(t) \;=\; \mathbf{r}_{\mathrm{COM}}(0) + \mathbf{v}_{\mathrm{COM}}(0) \, t
 ```
 
 The simulator checks this expected motion.
@@ -313,7 +310,7 @@ A candidate timestep must also satisfy the implementation's energy, linear momen
 Each body is assigned a physical radius. A collision between bodies $i$ and $j$ is registered when:
 
 ```math
-\|\mathbf{r}_i - \mathbf{r}_j\| \le R_i + R_j
+|\mathbf{r}_i - \mathbf{r}_j| \;\le\; R_i + R_j
 ```
 
 where $R_i$ and $R_j$ are the physical radii.
@@ -414,7 +411,7 @@ This is a limitation of endpoint-based collision checking. The simulator does no
 Newtonian gravitational acceleration increases rapidly as separation decreases:
 
 ```math
-\|\mathbf{a}\| \propto \frac{1}{r^2}
+|\mathbf{a}| \;\propto\; \frac{1}{r^2}
 ```
 
 As two bodies approach one another, the acceleration and its rate of change can become very large, requiring extremely small integration timesteps. While the adaptive timestep mechanism attempts to respond to this behaviour, sufficiently demanding encounters can require a timestep smaller than the configured minimum. In such cases, the simulation terminates with `Numerical Error: Minimum Timestep Reached`.
